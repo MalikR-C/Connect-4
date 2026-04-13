@@ -1,0 +1,99 @@
+#imports
+import random
+
+
+
+
+
+#creating slots
+empSlot = [" " for z in range(42)]
+avSlot = ["1", "2", "3", "4", "5", "6", "7"]
+tknSlots = []
+
+
+
+#Updating the board & removing empty slots
+def updBoardSlot():
+    global board
+    global empSlot
+    b = 7
+    r = 41
+    for item in avSlot[::-1]:
+        if empSlot[r] == " ":
+            empSlot[r] = item
+            r-= 1
+        elif empSlot[r] == "O":
+            #if there is a taken spot, the program tests if the spot above it is availiable
+            b = 7
+            while empSlot[r - b] == "O":
+                b += 7
+                if r - b < 7:
+                    tknSlots.append(avSlot[r - b])
+                    break
+            else:
+                empSlot[r - b] = item
+            r -= 1
+            
+
+        board = \
+      f" ----- ----- ----- ----- ----- ----- ----- \n"\
+      f"|  {empSlot[0]}  |  {empSlot[1]}  |  {empSlot[2]}  |  {empSlot[3]}  |  {empSlot[4]}  |  {empSlot[5]}  |  {empSlot[6]}  |\n"       \
+      f" ----- ----- ----- ----- ----- ----- ----- \n"\
+      f"|  {empSlot[7]}  |  {empSlot[8]}  |  {empSlot[9]}  |  {empSlot[10]}  |  {empSlot[11]}  |  {empSlot[12]}  |  {empSlot[13]}  |\n"   \
+      f" ----- ----- ----- ----- ----- ----- ----- \n"\
+      f"|  {empSlot[14]}  |  {empSlot[15]}  |  {empSlot[16]}  |  {empSlot[17]}  |  {empSlot[18]}  |  {empSlot[19]}  |  {empSlot[20]}  |\n"\
+      f" ----- ----- ----- ----- ----- ----- ----- \n"\
+      f"|  {empSlot[21]}  |  {empSlot[22]}  |  {empSlot[23]}  |  {empSlot[24]}  |  {empSlot[25]}  |  {empSlot[26]}  |  {empSlot[27]}  |\n"\
+      f" ----- ----- ----- ----- ----- ----- ----- \n"\
+      f"|  {empSlot[28]}  |  {empSlot[29]}  |  {empSlot[30]}  |  {empSlot[31]}  |  {empSlot[32]}  |  {empSlot[33]}  |  {empSlot[34]}  |\n"\
+      f" ----- ----- ----- ----- ----- ----- ----- \n"\
+      f"|  {empSlot[35]}  |  {empSlot[36]}  |  {empSlot[37]}  |  {empSlot[38]}  |  {empSlot[39]}  |  {empSlot[40]}  |  {empSlot[41]}  |\n"\
+      f" ----- ----- ----- ----- ----- ----- ----- \n"
+
+updBoardSlot()
+print(board)
+
+
+#Making player input
+def moveChoice():
+    global empSlot
+    global avSlot
+    p1Choice = input("choose a move: ")
+    r = 0
+    b = 35
+    for item in avSlot:
+        if item == p1Choice:
+            print("r =", r)
+            while r + b > 41:
+                b -= 7
+                print("yes")
+            else:
+                empSlot[r + b] = "O"
+        r += 1
+
+    
+ 
+moveChoice()
+updBoardSlot()
+print(board)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
